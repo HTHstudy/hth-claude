@@ -174,6 +174,7 @@ Slice 외부에서는 반드시 entrypoint를 통해서만 접근한다. Slice �
 | 감지 대상 | 조건 | 조치 |
 |---|---|---|
 | ESLint 아키텍처 규칙 | 항상 (강제) | [eslint-config.md](rules/eslint-config.md)의 템플릿 적용. 설정 파일 부재 시 신규 생성, 존재 시 [병합 절차](rules/eslint-config.md#기존-eslint-설정이-있는-프로젝트)로 추가 |
+| 순환 import 검사 | 항상 (강제) | `package.json`에 `check:cycles`가 없으면 [project-config.md#checkcycles](rules/project-config.md#checkcycles)에 따라 추가. ESLint 설정에 이전 템플릿의 `import/no-cycle`이 남아 있으면 [이전 템플릿 절차](rules/eslint-config.md#이전-템플릿을-적용한-프로젝트)로 옮긴다 |
 | 경로 상수 정의 | `src/shared/routes/` 부재 시 생성 여부 확인 | 동의 시 [project-config.md#pathsts](rules/project-config.md#pathsts)에 따라 `shared/routes/` scaffold. 거부 시 진행하되 라우트 관련 코드 작성 시 누락 지적 |
 | Next.js 프로젝트 | `package.json`에 `next` 의존성 존재 | [nextjs.md](integrations/nextjs.md) 반드시 읽고 적용 (강제) |
 | Next.js App Router + TanStack Query | 위 + 루트 `app/` 폴더 + `package.json`에 `@tanstack/react-query` | [nextjs-rsc-tanstack-query.md](integrations/nextjs-rsc-tanstack-query.md) 반드시 읽고 적용 (강제) |
@@ -206,7 +207,8 @@ ESLint가 적용된 프로젝트는 자동 차단 항목을 Agent가 별도로 �
 - Default Export (`import/no-default-export`)
 - 타입 import `type` 키워드 누락 (`consistent-type-imports`)
 - 파일명 kebab-case (`check-file/filename-naming-convention`)
-- 순환 의존 (`import/no-cycle`)
+
+순환 import는 ESLint가 아니라 `check:cycles`(madge)가 차단한다 — [project-config.md#checkcycles](rules/project-config.md#checkcycles). 설정된 프로젝트는 Agent 수동 탐지 불필요, 설정되지 않은 프로젝트는 리뷰 시 순환 import를 수동으로 본다.
 
 ### 구조 적용 시 (새 프로젝트 또는 기존 프로젝트)
 
@@ -224,6 +226,7 @@ ESLint가 적용된 프로젝트는 자동 차단 항목을 Agent가 별도로 �
 **필수 설정:**
 - [ ] tsconfig path alias — [project-config.md#tsconfig-paths](rules/project-config.md#tsconfig-paths) 참조 (레이어별 alias만 허용, `baseUrl` 미사용)
 - [ ] ESLint — [eslint-config.md](rules/eslint-config.md)의 전체 템플릿 적용 (`no-restricted-imports`, `consistent-type-imports`, `import/no-default-export` 등)
+- [ ] 순환 import 검사 — [project-config.md#checkcycles](rules/project-config.md#checkcycles) 참조 (`check:cycles` 스크립트 + `madge` 설정, lint·typecheck와 같은 검증 단계에 연결)
 - [ ] tsconfig path alias가 빌드 도구에서 정상 해석되는지 확인 — Vite 8+: `resolve.tsconfigPaths: true`, Vite 7 이하: `vite-tsconfig-paths` 플러그인, Webpack/Next.js/Turbopack: tsconfig.json `paths` 자동 인식
 - [ ] Prettier — [project-config.md#prettier](rules/project-config.md#prettier) 참조 (기존 설정 있으면 pass)
 
@@ -264,6 +267,6 @@ ESLint가 적용된 프로젝트는 자동 차단 항목을 Agent가 별도로 �
 - Slice 공통 규칙(인터페이스/분해/추출) → [slice.md](rules/slice.md)
 - 일반 코드 컨벤션 (파일명·export·import·확장자·순환 의존) → [conventions.md](rules/conventions.md)
 - ESLint 설정 템플릿 → [eslint-config.md](rules/eslint-config.md)
-- 프로젝트 설정 (Prettier·tsconfig paths·env.ts) → [project-config.md](rules/project-config.md)
+- 프로젝트 설정 (Prettier·tsconfig paths·env.ts·순환 import 검사) → [project-config.md](rules/project-config.md)
 - Next.js 프로젝트 적용 가이드 → [nextjs.md](integrations/nextjs.md)
 - RSC + TanStack Query 패턴 → [nextjs-rsc-tanstack-query.md](integrations/nextjs-rsc-tanstack-query.md)

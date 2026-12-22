@@ -379,6 +379,7 @@ SKILL.md의 기본 체크리스트 대신 아래를 따른다:
 **필수 설정:**
 - [ ] tsconfig path alias — [project-config.md#tsconfig-paths](../rules/project-config.md#tsconfig-paths) 참조 (레이어별 alias만 허용, `baseUrl` 미사용). Next.js 기본 `@/*` alias가 있으면 제거한다.
 - [ ] ESLint `no-restricted-imports` — [eslint-config.md](../rules/eslint-config.md)의 기본 템플릿 + [Next.js 프로젝트 추가 규칙](../rules/eslint-config.md#nextjs-프로젝트-추가-규칙) 섹션의 API route 차단 설정을 함께 적용한다
+- [ ] 순환 import 검사 — [project-config.md#checkcycles](../rules/project-config.md#checkcycles) 참조 (`check:cycles` 스크립트 + `madge` 설정, lint·typecheck와 같은 검증 단계에 연결. 소스 폴더는 `src`와 루트 `app` 또는 `pages`)
 
 - [ ] `next.config.js` 설정
 

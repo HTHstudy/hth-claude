@@ -73,4 +73,6 @@ import { type Bar, baz } from './baz';
 
 **이유:** 모듈 초기화 순서가 결정되지 않는다. 한쪽이 아직 평가되지 않은 상태에서 참조되면 `undefined` export가 발생하고, 이런 버그는 빌드 환경·import 순서·지연 평가 여부에 따라 재현이 들쭉날쭉하다. 의존 그래프 추적도 어려워진다.
 
-**ESLint:** `import/no-cycle`
+**검사:** `check:cycles` (madge) — [project-config.md#checkcycles](./project-config.md#checkcycles)
+
+ESLint 규칙(`import/no-cycle`)으로 두지 않는다. 이 규칙은 파일마다 전체 import 그래프를 다시 따라가서 lint 시간 대부분을 쓴다. 레이어 방향과 Slice 간 import는 `no-restricted-imports`가 이미 막으므로 순환이 생길 수 있는 곳은 한 Slice 안과 `shared` 안뿐이고, 그래프를 한 번만 그리는 전용 도구로 충분하다.

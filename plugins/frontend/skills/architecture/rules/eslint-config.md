@@ -14,7 +14,8 @@
 | Named Export 강제 | default export 차단 (프레임워크 요구 파일 제외) | `export default function Page()` |
 | 타입 import 강제 | 타입에 `type` 키워드 필수 | `import { Foo } from './types'` (타입인 경우) |
 | 파일명 케밥 케이스 | 파일명을 kebab-case로 강제 | `myComponent.tsx` |
-| 순환 의존 금지 | 순환 import 경로 차단 | `a.ts → b.ts → a.ts` |
+
+순환 import 금지([conventions.md §6](conventions.md#6-순환-의존-금지))는 이 템플릿에 넣지 않는다. [project-config.md#checkcycles](project-config.md#checkcycles)의 `check:cycles`가 검사한다.
 
 > **주의:** ESLint `no-restricted-imports`는 파일별 override 시 기본 규칙을 덮어쓴다(merge가 아닌 replace). 따라서 각 레이어별 설정에 공통 패턴(`basePatterns`)을 반복 포함해야 한다. 아래 템플릿은 헬퍼 함수로 이를 처리한다.
 
@@ -24,7 +25,7 @@
 
 | 패키지 | 용도 | 필요 버전 |
 |--------|------|----------|
-| `eslint-plugin-import` | `import/no-default-export`, `import/no-cycle` 규칙 | ^2.29 |
+| `eslint-plugin-import` | `import/no-default-export` 규칙 | ^2.29 |
 | `eslint-plugin-check-file` | 파일명 네이밍 규칙 (`check-file/filename-naming-convention`) | ^2.0 |
 | `@typescript-eslint/eslint-plugin` | `consistent-type-imports` 규칙 | ^7.0 \|\| ^8.0 |
 | `@typescript-eslint/parser` | TypeScript 파싱 | ^7.0 \|\| ^8.0 |
@@ -125,6 +126,14 @@ Next.js 프로젝트에서는 API route ↔ 아키텍처 레이어 간 import도
 4. **검증**: `yarn lint` (또는 프로젝트의 lint 명령)으로 기존 규칙과 아키텍처 규칙이 모두 동작하는지 확인한다.
 
 > **새 프로젝트(create)**에서도 스캐폴딩 도구(Vite, create-next-app 등)가 ESLint 설정을 생성하므로 병합 절차를 따른다.
+
+### 이전 템플릿을 적용한 프로젝트
+
+이전 템플릿은 `'import/no-cycle': ['error', { maxDepth: Infinity }]`를 넣었다. 이 규칙이 남아 있으면 순환 검사를 옮긴다:
+
+1. [project-config.md#checkcycles](project-config.md#checkcycles)에 따라 `check:cycles`를 추가하고 lint·typecheck와 같은 검증 단계에 넣는다.
+2. ESLint 설정에서 `import/no-cycle`을 지운다. `eslint-plugin-import`는 `import/no-default-export`가 쓰므로 남긴다.
+3. lint와 `check:cycles`를 모두 실행해 통과하는지 확인한다. 이전 규칙과 판정이 갈리는 두 경우는 [project-config.md#checkcycles](project-config.md#checkcycles)를 참조.
 
 ## 적용 시점
 

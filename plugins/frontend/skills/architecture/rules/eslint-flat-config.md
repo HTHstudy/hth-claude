@@ -68,7 +68,6 @@ export default tseslint.config(
       'no-restricted-imports': ['error', { patterns: basePatterns }],
       '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
       'import/no-default-export': 'error',
-      'import/no-cycle': ['error', { maxDepth: Infinity }],
       'check-file/filename-naming-convention': ['error', {
         '**/*.{ts,tsx,js,jsx}': 'KEBAB_CASE',
       }, {
